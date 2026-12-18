@@ -1,0 +1,190 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="src">
+      <UniqueIdentifier>{34EF91A0-2E99-5173-B93B-60637269E146}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\datos">
+      <UniqueIdentifier>{4F1B3845-2F07-54E7-9BFC-C3DC46F15387}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\interfaz">
+      <UniqueIdentifier>{8305150B-47CC-5783-BF71-BEC3F2E3F75A}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\macros">
+      <UniqueIdentifier>{8BA765B2-92B8-5FA9-A660-9AE80A06BD7F}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\nucleo">
+      <UniqueIdentifier>{094A451D-1175-5ADC-B136-651BCF6BF802}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\secciones">
+      <UniqueIdentifier>{5D133287-8AC8-58F4-9D2C-24CC07A08FD2}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="src\nucleo\mio.cpp">
+      <Filter>src\nucleo</Filter>
+    </ClCompile>
+    <ClCompile Include="src\interfaz\menu.cpp">
+      <Filter>src\interfaz</Filter>
+    </ClCompile>
+    <ClCompile Include="src\nucleo\ajustes.cpp">
+      <Filter>src\nucleo</Filter>
+    </ClCompile>
+    <ClCompile Include="src\nucleo\bypass.cpp">
+      <Filter>src\nucleo</Filter>
+    </ClCompile>
+    <ClCompile Include="src\secciones\apariencia.cpp">
+      <Filter>src\secciones</Filter>
+    </ClCompile>
+    <ClCompile Include="src\secciones\variables.cpp">
+      <Filter>src\secciones</Filter>
+    </ClCompile>
+    <ClCompile Include="src\secciones\nivel.cpp">
+      <Filter>src\secciones</Filter>
+    </ClCompile>
+    <ClCompile Include="src\secciones\trampas.cpp">
+      <Filter>src\secciones</Filter>
+    </ClCompile>
+    <ClCompile Include="src\secciones\vista.cpp">
+      <Filter>src\secciones</Filter>
+    </ClCompile>
+    <ClCompile Include="src\secciones\practica.cpp">
+      <Filter>src\secciones</Filter>
+    </ClCompile>
+    <ClCompile Include="src\secciones\cuadros.cpp">
+      <Filter>src\secciones</Filter>
+    </ClCompile>
+    <ClCompile Include="src\secciones\extras.cpp">
+      <Filter>src\secciones</Filter>
+    </ClCompile>
+    <ClCompile Include="src\secciones\detalles.cpp">
+      <Filter>src\secciones</Filter>
+    </ClCompile>
+    <ClCompile Include="src\secciones\sonidos.cpp">
+      <Filter>src\secciones</Filter>
+    </ClCompile>
+    <ClCompile Include="src\secciones\grabador.cpp">
+      <Filter>src\secciones</Filter>
+    </ClCompile>
+    <ClCompile Include="src\secciones\accesos.cpp">
+      <Filter>src\secciones</Filter>
+    </ClCompile>
+    <ClCompile Include="src\secciones\creador.cpp">
+      <Filter>src\secciones</Filter>
+    </ClCompile>
+    <ClCompile Include="src\interfaz\ui.cpp">
+      <Filter>src\interfaz</Filter>
+    </ClCompile>
+    <ClCompile Include="src\interfaz\teclas.cpp">
+      <Filter>src\interfaz</Filter>
+    </ClCompile>
+    <ClCompile Include="src\nucleo\registro.cpp">
+      <Filter>src\nucleo</Filter>
+    </ClCompile>
+    <ClCompile Include="src\secciones\trayectoria.cpp">
+      <Filter>src\secciones</Filter>
+    </ClCompile>
+    <ClCompile Include="src\secciones\precision.cpp">
+      <Filter>src\secciones</Filter>
+    </ClCompile>
+    <ClCompile Include="src\secciones\editor.cpp">
+      <Filter>src\secciones</Filter>
+    </ClCompile>
+    <ClCompile Include="src\nucleo\restaurar.cpp">
+      <Filter>src\nucleo</Filter>
+    </ClCompile>
+    <ClCompile Include="src\interfaz\etiquetas.cpp">
+      <Filter>src\interfaz</Filter>
+    </ClCompile>
+    <ClCompile Include="src\macros\macros.cpp">
+      <Filter>src\macros</Filter>
+    </ClCompile>
+    <ClCompile Include="src\macros\bot.cpp">
+      <Filter>src\macros</Filter>
+    </ClCompile>
+    <ClInclude Include="src\secciones\apariencia.hpp">
+      <Filter>src\secciones</Filter>
+    </ClInclude>
+    <ClInclude Include="src\nucleo\bypass.hpp">
+      <Filter>src\nucleo</Filter>
+    </ClInclude>
+    <ClInclude Include="src\nucleo\enganche.hpp">
+      <Filter>src\nucleo</Filter>
+    </ClInclude>
+    <ClInclude Include="src\nucleo\estado.hpp">
+      <Filter>src\nucleo</Filter>
+    </ClInclude>
+    <ClInclude Include="src\secciones\variables.hpp">
+      <Filter>src\secciones</Filter>
+    </ClInclude>
+    <ClInclude Include="src\secciones\nivel.hpp">
+      <Filter>src\secciones</Filter>
+    </ClInclude>
+    <ClInclude Include="src\secciones\vista.hpp">
+      <Filter>src\secciones</Filter>
+    </ClInclude>
+    <ClInclude Include="src\secciones\practica.hpp">
+      <Filter>src\secciones</Filter>
+    </ClInclude>
+    <ClInclude Include="src\secciones\cuadros.hpp">
+      <Filter>src\secciones</Filter>
+    </ClInclude>
+    <ClInclude Include="src\secciones\extras.hpp">
+      <Filter>src\secciones</Filter>
+    </ClInclude>
+    <ClInclude Include="src\secciones\detalles.hpp">
+      <Filter>src\secciones</Filter>
+    </ClInclude>
+    <ClInclude Include="src\secciones\sonidos.hpp">
+      <Filter>src\secciones</Filter>
+    </ClInclude>
+    <ClInclude Include="src\secciones\grabador.hpp">
+      <Filter>src\secciones</Filter>
+    </ClInclude>
+    <ClInclude Include="src\secciones\accesos.hpp">
+      <Filter>src\secciones</Filter>
+    </ClInclude>
+    <ClInclude Include="src\secciones\creador.hpp">
+      <Filter>src\secciones</Filter>
+    </ClInclude>
+    <ClInclude Include="src\interfaz\ui.hpp">
+      <Filter>src\interfaz</Filter>
+    </ClInclude>
+    <ClInclude Include="src\interfaz\teclas.hpp">
+      <Filter>src\interfaz</Filter>
+    </ClInclude>
+    <ClInclude Include="src\nucleo\registro.hpp">
+      <Filter>src\nucleo</Filter>
+    </ClInclude>
+    <ClInclude Include="src\secciones\trayectoria.hpp">
+      <Filter>src\secciones</Filter>
+    </ClInclude>
+    <ClInclude Include="src\secciones\precision.hpp">
+      <Filter>src\secciones</Filter>
+    </ClInclude>
+    <ClInclude Include="src\secciones\editor.hpp">
+      <Filter>src\secciones</Filter>
+    </ClInclude>
+    <ClInclude Include="src\nucleo\restaurar.hpp">
+      <Filter>src\nucleo</Filter>
+    </ClInclude>
+    <ClInclude Include="src\interfaz\etiquetas.hpp">
+      <Filter>src\interfaz</Filter>
+    </ClInclude>
+    <ClInclude Include="src\macros\macros.hpp">
+      <Filter>src\macros</Filter>
+    </ClInclude>
+    <ClInclude Include="src\macros\bot.hpp">
+      <Filter>src\macros</Filter>
+    </ClInclude>
+    <None Include="src\datos\descripciones.inc">
+      <Filter>src\datos</Filter>
+    </None>
+    <None Include="src\datos\idioma.inc">
+      <Filter>src\datos</Filter>
+    </None>
+    <None Include="src\datos\opciones.inc">
+      <Filter>src\datos</Filter>
+    </None>
+  </ItemGroup>
+</Project>
