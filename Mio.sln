@@ -1,0 +1,26 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "Mio", "Mio.vcxproj", "{C5BBF2B6-17CC-58B7-B6C1-84D18E82DF4D}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "Cargador", "Cargador.vcxproj", "{8B8AC4E6-4398-50F2-BC08-BD053481C7F9}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "Instalador", "Instalador.vcxproj", "{3F6A1C52-9D7E-4B10-A2C8-5E7B90D4F611}"
+	ProjectSection(ProjectDependencies) = postProject
+		{C5BBF2B6-17CC-58B7-B6C1-84D18E82DF4D} = {C5BBF2B6-17CC-58B7-B6C1-84D18E82DF4D}
+		{8B8AC4E6-4398-50F2-BC08-BD053481C7F9} = {8B8AC4E6-4398-50F2-BC08-BD053481C7F9}
+	EndProjectSection
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Release|x64 = Release|x64
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{C5BBF2B6-17CC-58B7-B6C1-84D18E82DF4D}.Release|x64.ActiveCfg = Release|x64
+		{C5BBF2B6-17CC-58B7-B6C1-84D18E82DF4D}.Release|x64.Build.0 = Release|x64
+		{8B8AC4E6-4398-50F2-BC08-BD053481C7F9}.Release|x64.ActiveCfg = Release|x64
+		{8B8AC4E6-4398-50F2-BC08-BD053481C7F9}.Release|x64.Build.0 = Release|x64
+		{3F6A1C52-9D7E-4B10-A2C8-5E7B90D4F611}.Release|x64.ActiveCfg = Release|x64
+		{3F6A1C52-9D7E-4B10-A2C8-5E7B90D4F611}.Release|x64.Build.0 = Release|x64
+	EndGlobalSection
+EndGlobal
