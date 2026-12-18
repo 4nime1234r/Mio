@@ -1,0 +1,15 @@
+name: Pedir una función
+description: Una idea para agregar o mejorar algo de Mio
+title: "[Idea] "
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: ¿Qué te gustaría?
+    validations:
+      required: true
+  - type: textarea
+    id: motivo
+    attributes:
+      label: ¿Para qué te serviría?

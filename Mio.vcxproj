@@ -1,0 +1,127 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{C5BBF2B6-17CC-58B7-B6C1-84D18E82DF4D}</ProjectGuid>
+    <ProjectName>Mio</ProjectName>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <PlatformToolset>v143</PlatformToolset>
+    <CharacterSet>MultiByte</CharacterSet>
+    <UseDebugLibraries>false</UseDebugLibraries>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <PropertyGroup>
+    <OutDir>$(ProjectDir)salida\</OutDir>
+    <IntDir>$(ProjectDir)salida\obj\Mio\</IntDir>
+    <TargetName>Mio</TargetName>
+    <LinkIncremental>false</LinkIncremental>
+  </PropertyGroup>
+  <PropertyGroup>
+    <LocalDebuggerCommand>D:\SteamLibrary\steamapps\common\Geometry Dash\GeometryDash.exe</LocalDebuggerCommand>
+    <LocalDebuggerWorkingDirectory>D:\SteamLibrary\steamapps\common\Geometry Dash</LocalDebuggerWorkingDirectory>
+    <DebuggerFlavor>WindowsLocalDebugger</DebuggerFlavor>
+  </PropertyGroup>
+  <PropertyGroup>
+    <LocalDebuggerCommand>D:\SteamLibrary\steamapps\common\Geometry Dash\GeometryDash.exe</LocalDebuggerCommand>
+    <LocalDebuggerWorkingDirectory>D:\SteamLibrary\steamapps\common\Geometry Dash</LocalDebuggerWorkingDirectory>
+    <DebuggerFlavor>WindowsLocalDebugger</DebuggerFlavor>
+  </PropertyGroup>
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+      <WarningLevel>Level3</WarningLevel>
+      <Optimization>MaxSpeed</Optimization>
+      <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
+      <ExceptionHandling>Sync</ExceptionHandling>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <AdditionalIncludeDirectories>$(ProjectDir);$(ProjectDir)src;$(ProjectDir)src\datos;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>_CRT_SECURE_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+    <Link>
+      <AdditionalDependencies>user32.lib;gdi32.lib;opengl32.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+    </Link>
+    <PostBuildEvent>
+      <Command>copy /y "$(TargetPath)" "D:\SteamLibrary\steamapps\common\Geometry Dash\"</Command>
+    </PostBuildEvent>
+    <PostBuildEvent>
+      <Command>copy /y "$(TargetPath)" "D:\SteamLibrary\steamapps\common\Geometry Dash\"</Command>
+    </PostBuildEvent>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="src\nucleo\mio.cpp" />
+    <ClCompile Include="src\interfaz\menu.cpp" />
+    <ClCompile Include="src\nucleo\ajustes.cpp" />
+    <ClCompile Include="src\nucleo\bypass.cpp" />
+    <ClCompile Include="src\secciones\apariencia.cpp" />
+    <ClCompile Include="src\secciones\variables.cpp" />
+    <ClCompile Include="src\secciones\nivel.cpp" />
+    <ClCompile Include="src\secciones\trampas.cpp" />
+    <ClCompile Include="src\secciones\vista.cpp" />
+    <ClCompile Include="src\secciones\practica.cpp" />
+    <ClCompile Include="src\secciones\cuadros.cpp" />
+    <ClCompile Include="src\secciones\extras.cpp" />
+    <ClCompile Include="src\secciones\detalles.cpp" />
+    <ClCompile Include="src\secciones\sonidos.cpp" />
+    <ClCompile Include="src\secciones\grabador.cpp" />
+    <ClCompile Include="src\secciones\accesos.cpp" />
+    <ClCompile Include="src\secciones\creador.cpp" />
+    <ClCompile Include="src\interfaz\ui.cpp" />
+    <ClCompile Include="src\interfaz\teclas.cpp" />
+    <ClCompile Include="src\nucleo\registro.cpp" />
+    <ClCompile Include="src\secciones\trayectoria.cpp" />
+    <ClCompile Include="src\secciones\precision.cpp" />
+    <ClCompile Include="src\secciones\editor.cpp" />
+    <ClCompile Include="src\nucleo\restaurar.cpp" />
+    <ClCompile Include="src\interfaz\etiquetas.cpp" />
+    <ClCompile Include="src\macros\macros.cpp" />
+    <ClCompile Include="src\macros\bot.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="src\secciones\apariencia.hpp" />
+    <ClInclude Include="src\nucleo\bypass.hpp" />
+    <ClInclude Include="src\nucleo\enganche.hpp" />
+    <ClInclude Include="src\nucleo\estado.hpp" />
+    <ClInclude Include="src\secciones\variables.hpp" />
+    <ClInclude Include="src\secciones\nivel.hpp" />
+    <ClInclude Include="src\secciones\vista.hpp" />
+    <ClInclude Include="src\secciones\practica.hpp" />
+    <ClInclude Include="src\secciones\cuadros.hpp" />
+    <ClInclude Include="src\secciones\extras.hpp" />
+    <ClInclude Include="src\secciones\detalles.hpp" />
+    <ClInclude Include="src\secciones\sonidos.hpp" />
+    <ClInclude Include="src\secciones\grabador.hpp" />
+    <ClInclude Include="src\secciones\accesos.hpp" />
+    <ClInclude Include="src\secciones\creador.hpp" />
+    <ClInclude Include="src\interfaz\ui.hpp" />
+    <ClInclude Include="src\interfaz\teclas.hpp" />
+    <ClInclude Include="src\nucleo\registro.hpp" />
+    <ClInclude Include="src\secciones\trayectoria.hpp" />
+    <ClInclude Include="src\secciones\precision.hpp" />
+    <ClInclude Include="src\secciones\editor.hpp" />
+    <ClInclude Include="src\nucleo\restaurar.hpp" />
+    <ClInclude Include="src\interfaz\etiquetas.hpp" />
+    <ClInclude Include="src\macros\macros.hpp" />
+    <ClInclude Include="src\macros\bot.hpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="src\datos\descripciones.inc" />
+    <None Include="src\datos\idioma.inc" />
+    <None Include="src\datos\opciones.inc" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+</Project>

@@ -1,0 +1,42 @@
+name: Reportar un fallo
+description: Algo del mod no funciona o el juego se cierra
+title: "[Fallo] "
+labels: [bug]
+body:
+  - type: textarea
+    id: que
+    attributes:
+      label: ¿Qué pasó?
+      description: Cuéntalo con tus palabras.
+    validations:
+      required: true
+  - type: textarea
+    id: pasos
+    attributes:
+      label: ¿Qué hiciste antes de que pasara?
+      placeholder: |
+        1. Abrí el juego
+        2. Activé la opción...
+        3. Entré a un nivel y...
+    validations:
+      required: true
+  - type: dropdown
+    id: sistema
+    attributes:
+      label: Sistema
+      options:
+        - Windows
+        - Linux
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Versión de Mio
+      description: Está en el archivo Mio/version.txt de la carpeta del juego, o es la última que instalaste.
+      placeholder: "1.2.1"
+  - type: textarea
+    id: registro
+    attributes:
+      label: Archivo mio.log
+      description: Arrastra aquí el archivo mio.log de la carpeta del juego. También puedes poner capturas.
