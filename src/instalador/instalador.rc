@@ -1,0 +1,29 @@
+#include <winver.h>
+
+1 ICON "mio.ico"
+ICONO RCDATA "icono_canciones.png"
+MIO RCDATA "..\\..\\salida\\Mio.dll"
+CARGADOR RCDATA "..\\..\\salida\\XInput1_4.dll"
+
+VS_VERSION_INFO VERSIONINFO
+FILEVERSION 0,1,1,0
+PRODUCTVERSION 0,1,1,0
+FILEOS VOS_NT_WINDOWS32
+FILETYPE VFT_APP
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040a04b0"
+        BEGIN
+            VALUE "CompanyName", "4nime1234r"
+            VALUE "FileDescription", "Instalador de Mio"
+            VALUE "ProductName", "Mio"
+            VALUE "FileVersion", "0.1.1"
+            VALUE "ProductVersion", "0.1.1"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x040a, 1200
+    END
+END
