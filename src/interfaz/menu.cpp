@@ -27,6 +27,7 @@
 #include "secciones/grabador.hpp"
 #include "secciones/sonidos.hpp"
 #include "nucleo/registro.hpp"
+#include "instalador/version.hpp"
 
 namespace {
 
@@ -1056,6 +1057,8 @@ namespace {
     void draw() {
         if (mio::menuLayout) navigation();
         ui::background().rectFilled({0.f, 0.f}, ui::screen(), ui::rgba(5, 10, 16, 110));
+        const std::string versionText = std::string("Mio ") + mio::version;
+        ui::foreground().text({12.f * scale, ui::screen().y - 26.f * scale}, ui::rgba(255, 255, 255, 170), versionText.c_str());
         for (const Window& window : windows) {
             if (begin(window.name, window.position, window.size))
                 for (const Option& item : window.options)

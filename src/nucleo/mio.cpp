@@ -24,6 +24,7 @@
 #include "secciones/vista.hpp"
 #include "secciones/practica.hpp"
 #include "secciones/creador.hpp"
+#include "instalador/version.hpp"
 
 namespace {
 
@@ -306,7 +307,12 @@ namespace {
         const auto base = reinterpret_cast<const uint8_t*>(GetModuleHandleW(nullptr));
         const auto dos = reinterpret_cast<const IMAGE_DOS_HEADER*>(base);
         const auto header = reinterpret_cast<const IMAGE_NT_HEADERS64*>(base + dos->e_lfanew);
-        return header->FileHeader.TimeDateStamp == 0x6AD2D987 && header->OptionalHeader.SizeOfImage == 0xC9D000;
+        const bool same = header->FileHeader.TimeDateStamp == 0x6AD2D987 && header->OptionalHeader.SizeOfImage == 0xC9D000;
+        if (!same)
+            mio::log("juego: marca %08lX y tamano %08lX, se esperaba 6AD2D987 y 00C9D000 (Geometry Dash %s)",
+                     static_cast<unsigned long>(header->FileHeader.TimeDateStamp),
+                     static_cast<unsigned long>(header->OptionalHeader.SizeOfImage), mio::gameVersion);
+        return same;
     }
 
     DWORD WINAPI warnVersion(LPVOID) {

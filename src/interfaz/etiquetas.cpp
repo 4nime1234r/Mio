@@ -13,6 +13,7 @@
 #include "secciones/vista.hpp"
 #include "nucleo/estado.hpp"
 #include "nucleo/registro.hpp"
+#include "instalador/version.hpp"
 
 namespace mio {
     void noclipStats(int& deaths, double& accuracy);
@@ -337,8 +338,8 @@ namespace {
             return lengths[extra.length >= 0 && extra.length < 6 ? extra.length : 0];
         }
         if (name == "levelCoins") return whole(extra.coins);
-        if (name == "gameVersion") return "2.2091";
-        if (name == "modVersion") return "Mio";
+        if (name == "gameVersion") return mio::gameVersion;
+        if (name == "modVersion") return std::string("Mio ") + mio::version;
         if (name == "isPracticeMode") return flag(extra.practice);
         if (name == "isPlatformer") return flag(extra.platformer);
         if (name == "isDualMode") return flag(extra.dual);
