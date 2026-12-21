@@ -1,8 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-repo="4nime1234r/Mio"
-here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+version="@VERSION@"
 work="$(mktemp -d)"
 trap 'rm -rf -- "$work"' EXIT
 
@@ -42,17 +41,13 @@ if pgrep -f 'GeometryDash\.exe' >/dev/null 2>&1; then
     fail "Cierra Geometry Dash y vuelve a ejecutar el instalador."
 fi
 
-source=""
-if command -v curl >/dev/null 2>&1 &&
-    curl -fsSL -o "$work/Mio.dll" "https://github.com/$repo/releases/latest/download/Mio.dll" 2>/dev/null &&
-    curl -fsSL -o "$work/XInput1_4.dll" "https://github.com/$repo/releases/latest/download/XInput1_4.dll" 2>/dev/null; then
-    source="$work"
-elif [ -f "$here/Mio.dll" ] && [ -f "$here/XInput1_4.dll" ]; then
-    source="$here"
-    echo "No pude descargar la ultima version; instalo los archivos que estan junto al script."
-else
-    fail "No pude descargar Mio. Pon Mio.dll y XInput1_4.dll junto a este script."
+source="$work/carga"
+mkdir -p "$source"
+sed '1,/^__CARGA__$/d' "$0" | base64 -d | tar -xzf - -C "$source" 2>/dev/null || true
+if [ ! -f "$source/Mio.dll" ] || [ ! -f "$source/XInput1_4.dll" ]; then
+    fail "El instalador esta incompleto. Descargalo otra vez desde Releases."
 fi
+echo "Instalando Mio $version"
 
 loader="$game/XInput1_4.dll"
 if [ -f "$loader" ] && ! tr -d '\000' <"$loader" | grep -a 'Mio\.dll' >/dev/null; then
@@ -74,3 +69,4 @@ WINEDLLOVERRIDES="xinput1_4=n,b" %command%
 
 Abre el juego y pulsa Tab.
 MESSAGE
+exit 0

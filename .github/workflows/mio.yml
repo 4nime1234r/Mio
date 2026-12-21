@@ -32,6 +32,15 @@ jobs:
       - name: Compilar
         run: msbuild Mio.sln /m /t:Rebuild /p:Configuration=Release /p:Platform=x64 /p:PostBuildEventUseInBuild=false
 
+      - name: Generar el instalador de Linux
+        shell: bash
+        run: |
+          version=$(sed -n 's/.*version = "\([^"]*\)".*/\1/p' src/instalador/version.hpp | head -n 1)
+          tar -czf salida/carga.tar.gz -C salida Mio.dll XInput1_4.dll
+          { sed "s/@VERSION@/$version/" src/instalador/linux.sh; echo "__CARGA__"; base64 -w0 salida/carga.tar.gz; echo; } > salida/Mio-linux
+          rm salida/carga.tar.gz
+          bash -n salida/Mio-linux
+
       - uses: actions/upload-artifact@v4
         with:
           name: Mio
@@ -40,7 +49,7 @@ jobs:
             salida/Mio.exe
             salida/Mio.dll
             salida/XInput1_4.dll
-            Mio-linux
+            salida/Mio-linux
 
       - name: Publicar la release
         if: startsWith(github.ref, 'refs/tags/v')
@@ -50,4 +59,4 @@ jobs:
         run: |
           git fetch --force origin "refs/tags/${env:GITHUB_REF_NAME}:refs/tags/${env:GITHUB_REF_NAME}"
           $numero = $env:GITHUB_REF_NAME.Substring(1)
-          gh release create $env:GITHUB_REF_NAME salida/Mio.exe salida/Mio.dll salida/XInput1_4.dll Mio-linux --title "Mio $numero" --notes-from-tag
+          gh release create $env:GITHUB_REF_NAME salida/Mio.exe salida/Mio.dll salida/XInput1_4.dll salida/Mio-linux --title "Mio $numero" --notes-from-tag
