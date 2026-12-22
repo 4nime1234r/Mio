@@ -107,6 +107,110 @@ namespace {
         return process == GetCurrentProcessId() && (GetAsyncKeyState(key) & 0x8000);
     }
 
+    struct Point {
+        float x;
+        float y;
+    };
+    struct Tint {
+        uint8_t r;
+        uint8_t g;
+        uint8_t b;
+    };
+    constexpr int labelTag = 0x4D100;
+    constexpr int arrowTag = 0x4D101;
+    bool arrowsReady = false;
+    float arrowSpot[2][2]{};
+    float arrowReach[2]{};
+
+    void* face(void* object, const char* table) {
+        const auto wanted = reinterpret_cast<void*>(mio::cocosSymbol(table));
+        if (!wanted) return nullptr;
+        for (uintptr_t offset = 0; offset < 0x400; offset += sizeof(void*))
+            if (field<void*>(object, offset) == wanted) return static_cast<char*>(object) + offset;
+        return nullptr;
+    }
+
+    void updateStartPosHud(void* layer) {
+        static const auto child = cocos<void* (*)(void*, int)>("?getChildByTag@CCNode@cocos2d@@UEAAPEAV12@H@Z");
+        static const auto attach = cocos<void (*)(void*, void*, int, int)>("?addChild@CCNode@cocos2d@@UEAAXPEAV12@HH@Z");
+        static const auto label = cocos<void* (*)(const char*, const char*)>("?create@CCLabelBMFont@cocos2d@@SAPEAV12@PEBD0@Z");
+        static const auto sprite = cocos<void* (*)(const char*)>("?createWithSpriteFrameName@CCSprite@cocos2d@@SAPEAV12@PEBD@Z");
+        static const auto write = cocos<void (*)(void*, const char*)>("?setString@CCLabelBMFont@cocos2d@@UEAAXPEBD@Z");
+        static const auto move = cocos<void (*)(void*, const Point&)>("?setPosition@CCNode@cocos2d@@UEAAXAEBVCCPoint@2@@Z");
+        static const auto resize = cocos<void (*)(void*, float)>("?setScale@CCNode@cocos2d@@UEAAXM@Z");
+        static const auto show = cocos<SetVisible>("?setVisible@CCNode@cocos2d@@UEAAX_N@Z");
+        static const auto flip = cocos<void (*)(void*, bool)>("?setFlipX@CCSprite@cocos2d@@QEAAX_N@Z");
+        static const auto labelAlpha = cocos<void (*)(void*, uint8_t)>("?setOpacity@CCLabelBMFont@cocos2d@@UEAAXE@Z");
+        static const auto spriteAlpha = cocos<void (*)(void*, uint8_t)>("?setOpacity@CCSprite@cocos2d@@UEAAXE@Z");
+        static const auto labelTint = cocos<void (*)(void*, const Tint&)>("?setColor@CCLabelBMFont@cocos2d@@UEAAXAEBU_ccColor3B@2@@Z");
+        static const auto spriteTint = cocos<void (*)(void*, const Tint&)>("?setColor@CCSprite@cocos2d@@UEAAXAEBU_ccColor3B@2@@Z");
+        static const auto director = cocos<Director>("?sharedDirector@CCDirector@cocos2d@@SAPEAV12@XZ");
+        static const auto winSize = cocos<WinSize>("?getWinSize@CCDirector@cocos2d@@QEAA?AVCCSize@2@XZ");
+        arrowsReady = false;
+        if (!child || !attach || !label || !sprite || !write || !move || !resize || !show || !flip || !labelAlpha ||
+            !spriteAlpha || !labelTint || !spriteTint || !director || !winSize)
+            return;
+
+        const bool wanted = mio::startPosSwitcher && startPosCount > 0;
+        const bool text = wanted && mio::switcherLabel;
+        const bool arrows = wanted && mio::startButtons;
+        void* title = child(layer, labelTag);
+        if (!title) {
+            if (!wanted) return;
+            title = label("0/0", "bigFont.fnt");
+            if (!title) return;
+            attach(layer, title, 1000, labelTag);
+        }
+        void* sides[2]{};
+        for (int side = 0; side < 2; ++side) {
+            sides[side] = child(layer, arrowTag + side);
+            if (sides[side]) continue;
+            sides[side] = sprite("GJ_arrow_02_001.png");
+            if (!sides[side]) return;
+            flip(sides[side], side == 1);
+            attach(layer, sides[side], 1000, arrowTag + side);
+        }
+
+        float window[2]{};
+        winSize(director(), window);
+        if (window[0] <= 0.f || window[1] <= 0.f) return;
+        const float size = 0.7f * mio::startLabelScale;
+        const float faded = std::clamp((mio::startPosChangedAgo() - 3.f) / 0.5f, 0.f, 1.f);
+        const float rest = 1.f - faded * (1.f - mio::startLabelFade);
+        const auto byte = [](float value) { return static_cast<uint8_t>(std::clamp(value, 0.f, 1.f) * 255.f); };
+        const uint8_t opacity = byte(mio::startLabelAlpha * rest);
+        const Tint tint{byte(mio::startLabelColor[0]), byte(mio::startLabelColor[1]), byte(mio::startLabelColor[2])};
+        const float height = 30.f * size;
+
+        char value[64]{};
+        std::snprintf(value, sizeof(value), "%d/%d", startPosIndex + 1, startPosCount);
+        void* words = face(title, "??_7CCLabelBMFont@cocos2d@@6BCCLabelProtocol@1@@");
+        void* paint = face(title, "??_7CCLabelBMFont@cocos2d@@6BCCRGBAProtocol@1@@");
+        if (!words || !paint) return;
+        write(words, value);
+        move(title, {window[0] * 0.5f, height});
+        resize(title, size);
+        labelTint(paint, tint);
+        labelAlpha(paint, opacity);
+        show(title, text);
+
+        for (int side = 0; side < 2; ++side) {
+            const float x = window[0] * 0.5f + (side ? 1.f : -1.f) * 65.f * size;
+            move(sides[side], {x, height});
+            resize(sides[side], size);
+            if (void* shade = face(sides[side], "??_7CCSprite@cocos2d@@6BCCRGBAProtocol@1@@")) {
+                spriteTint(shade, tint);
+                spriteAlpha(shade, opacity);
+            }
+            show(sides[side], arrows);
+            arrowSpot[side][0] = x / window[0];
+            arrowSpot[side][1] = 1.f - height / window[1];
+        }
+        arrowReach[0] = 24.f * size / window[0];
+        arrowReach[1] = 34.f * size / window[1];
+        arrowsReady = arrows;
+    }
+
     float* objectRect(void* object, float* result, float width, float height) {
         if (mio::hitboxMultiplier) {
             const int type = field<int>(object, typeOffset);
@@ -175,7 +279,53 @@ namespace {
         }
     }
 
-    void collectShapes(void* layer, const std::vector<void*>& list) {
+    constexpr uintptr_t sectionsOffset = 0x36B0;
+    constexpr uintptr_t sectionSizesOffset = 0x3758;
+    constexpr uintptr_t looseOffset = 0x36E0;
+    constexpr uintptr_t looseCountOffset = 0x36F8;
+    constexpr uintptr_t sectionFactorOffset = 0x37A0;
+
+    template <class T>
+    struct Array {
+        T* first;
+        T* last;
+        int size() const {
+            return static_cast<int>(last - first);
+        }
+    };
+
+    template <class Visit>
+    void nearObjects(void* layer, const float* low, const float* high, const Visit& visit) {
+        const auto& columns = field<Array<Array<Array<void*>*>*>>(layer, sectionsOffset);
+        const auto& sizes = field<Array<Array<int>*>>(layer, sectionSizesOffset);
+        const float factorX = field<float>(layer, sectionFactorOffset);
+        const float factorY = field<float>(layer, sectionFactorOffset + sizeof(float));
+        const auto index = [](float value, int limit) {
+            return static_cast<int>(std::clamp(value, 0.f, static_cast<float>(limit)));
+        };
+        const int width = (std::min)(columns.size(), sizes.size());
+        const int left = index(low[0] * factorX - 1.f, width);
+        const int right = index(high[0] * factorX + 1.f, width - 1);
+        for (int x = left; x <= right; ++x) {
+            const auto* column = columns.first[x];
+            const auto* counts = sizes.first[x];
+            if (!column || !counts) continue;
+            const int height = (std::min)(column->size(), counts->size());
+            const int bottom = index(low[1] * factorY - 1.f, height);
+            const int top = index(high[1] * factorY + 1.f, height - 1);
+            for (int y = bottom; y <= top; ++y) {
+                const auto* cell = column->first[y];
+                if (!cell) continue;
+                for (int item = 0; item < counts->first[y]; ++item)
+                    if (void* object = cell->first[item]) visit(object);
+            }
+        }
+        void** loose = field<void**>(layer, looseOffset);
+        for (int item = 0; item < field<int>(layer, looseCountOffset); ++item)
+            if (loose[item]) visit(loose[item]);
+    }
+
+    void collectShapes(void* layer, const std::vector<void*>* list) {
         static const auto parent = cocos<Parent>("?getParent@CCNode@cocos2d@@UEAAPEAV12@XZ");
         static const auto toWorld = cocos<ToWorld>("?convertToWorldSpace@CCNode@cocos2d@@QEAA?AVCCPoint@2@AEBV32@@Z");
         static const auto director = cocos<Director>("?sharedDirector@CCDirector@cocos2d@@SAPEAV12@XZ");
@@ -191,10 +341,21 @@ namespace {
         if (window[0] <= 0.f || window[1] <= 0.f) return;
 
         shapes.clear();
+        constexpr float span = 1000.f;
+        const float samples[3][2] = {{0.f, 0.f}, {span, 0.f}, {0.f, span}};
+        float base[2]{}, alongX[2]{}, alongY[2]{};
+        toWorld(node, base, samples[0]);
+        toWorld(node, alongX, samples[1]);
+        toWorld(node, alongY, samples[2]);
+        const float matrix[4] = {(alongX[0] - base[0]) / span, (alongX[1] - base[1]) / span, (alongY[0] - base[0]) / span,
+                                 (alongY[1] - base[1]) / span};
+        const auto world = [&](float x, float y, float* placed) {
+            placed[0] = matrix[0] * x + matrix[2] * y + base[0];
+            placed[1] = matrix[1] * x + matrix[3] * y + base[1];
+        };
         const auto screen = [&](float x, float y, float& outX, float& outY) {
-            const float origin[2] = {x, y};
             float placed[2]{};
-            toWorld(node, placed, origin);
+            world(x, y, placed);
             outX = placed[0] / window[0];
             outY = 1.f - placed[1] / window[1];
         };
@@ -252,14 +413,33 @@ namespace {
         if (mio::boxOnlyDeath && mio::boxCulprit) {
             if (culprit) add(culprit);
         } else {
-            for (void* object : list) {
+            const auto visit = [&](void* object) {
+                const int type = field<int>(object, typeOffset);
+                if (type == decorationType || type == collisionType) return;
                 float placed[2]{};
-                const float origin[2] = {method<Position>(object, 0xC8)(object)[0], method<Position>(object, 0xC8)(object)[1]};
-                toWorld(node, placed, origin);
+                const float* origin = method<Position>(object, 0xC8)(object);
+                world(origin[0], origin[1], placed);
                 if (placed[0] < -window[0] * 0.25f || placed[0] > window[0] * 1.25f || placed[1] < -window[1] * 0.25f ||
                     placed[1] > window[1] * 1.25f)
-                    continue;
+                    return;
                 add(object);
+            };
+            const float determinant = matrix[0] * matrix[3] - matrix[2] * matrix[1];
+            if (list) {
+                for (void* object : *list) visit(object);
+            } else if (determinant != 0.f) {
+                float low[2]{}, high[2]{};
+                for (int corner = 0; corner < 4; ++corner) {
+                    const float x = window[0] * (corner & 1 ? 1.25f : -0.25f) - base[0];
+                    const float y = window[1] * (corner & 2 ? 1.25f : -0.25f) - base[1];
+                    const float point[2] = {(matrix[3] * x - matrix[2] * y) / determinant,
+                                            (matrix[0] * y - matrix[1] * x) / determinant};
+                    for (int axis = 0; axis < 2; ++axis) {
+                        low[axis] = corner ? (std::min)(low[axis], point[axis]) : point[axis];
+                        high[axis] = corner ? (std::max)(high[axis], point[axis]) : point[axis];
+                    }
+                }
+                nearObjects(layer, low, high, visit);
             }
         }
 
@@ -294,10 +474,21 @@ namespace mio {
         objects.push_back(object);
     }
 
+    void restartAtStartPos(void* layer) {
+        using Step = void (*)(void* layer, float delta);
+        reinterpret_cast<ResetLevel>(game() + 0x518A50)(layer);
+        const auto table = *reinterpret_cast<uintptr_t**>(layer);
+        reinterpret_cast<Step>(table[0x430 / sizeof(uintptr_t)])(layer, 0.f);
+        reinterpret_cast<Step>(game() + 0x345C60)(layer, 0.f);
+        reinterpret_cast<ResetLevel>(game() + 0x505ED0)(layer);
+        reinterpret_cast<ResetLevel>(game() + 0x51AED0)(layer);
+    }
+
     void viewClear() {
         undeafen();
         objects.clear();
         hidden.clear();
+        arrowsReady = false;
         switched = false;
         shapes.clear();
         traces.clear();
@@ -335,6 +526,7 @@ namespace mio {
         activeLayer = layer;
         stepped = true;
         restoreVisuals(layer);
+        updateStartPosHud(layer);
         if (autoDeafen && !deafened && percent >= deafenPercent) {
             deafened = true;
             sendDeafen();
@@ -343,7 +535,7 @@ namespace mio {
         if (showHitboxes && layer == objectLayer) {
             if (now - lastShapes >= 8) {
                 lastShapes = now;
-                collectShapes(layer, objects);
+                collectShapes(layer, nullptr);
             }
         } else {
             shapes.clear();
@@ -381,7 +573,7 @@ namespace mio {
             if (chosen && drop) drop(chosen);
             chosen = nullptr;
             field<uint8_t>(activeLayer, testModeOffset) = 0;
-            reinterpret_cast<ResetLevel>(game() + 0x518C00)(activeLayer);
+            restartAtStartPos(activeLayer);
             mio::log("cambiar startpos desactivado: nivel desde el principio");
         }
 
@@ -418,7 +610,7 @@ namespace mio {
         switched = true;
         switchedLayer = activeLayer;
         field<uint8_t>(activeLayer, testModeOffset) = target != nullptr;
-        reinterpret_cast<ResetLevel>(game() + 0x518C00)(activeLayer);
+        restartAtStartPos(activeLayer);
     }
 
     void viewEditor(void* layer) {
@@ -433,7 +625,7 @@ namespace mio {
         lastShapes = now;
         editorObjects.clear();
         for (unsigned index = 0; index < total(array); ++index) editorObjects.push_back(item(array, index));
-        collectShapes(layer, editorObjects);
+        collectShapes(layer, &editorObjects);
     }
 
     size_t levelObjectCount() {
@@ -458,9 +650,12 @@ namespace mio {
         return shapes;
     }
 
-    bool startPosLabel(char* text, size_t size) {
-        if (!startPosSwitcher || !switcherLabel || !inLevel || !startPosCount) return false;
-        std::snprintf(text, size, "StartPos %d/%d", startPosIndex + 1, startPosCount);
+    bool startPosArrow(int side, float& x, float& y, float& halfWidth, float& halfHeight) {
+        if (!arrowsReady) return false;
+        x = arrowSpot[side][0];
+        y = arrowSpot[side][1];
+        halfWidth = arrowReach[0];
+        halfHeight = arrowReach[1];
         return true;
     }
 

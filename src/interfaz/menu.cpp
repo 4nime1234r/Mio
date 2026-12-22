@@ -54,13 +54,10 @@ namespace {
     bool open = false;
     bool behind = false;
     char search[64] = "";
-    bool arrowsShown = false;
     bool jukeboxOpen = false;
     bool iconShown = false;
     ui::Vec iconPlace;
     float iconRadius = 0.f;
-    ui::Vec arrowArea[2];
-    float arrowSize = 0.f;
 
     const char* tr(const char* english) {
         static const std::pair<const char*, const char*> words[] = {
@@ -1090,16 +1087,16 @@ namespace {
     }
 
     bool arrowClick(HWND window, LPARAM lparam) {
-        if (!arrowsShown || !mio::inLevel) return false;
+        if (!mio::inLevel) return false;
         RECT area{};
         GetClientRect(window, &area);
         if (area.right <= 0 || area.bottom <= 0) return false;
-        const float x = static_cast<short>(LOWORD(lparam)) * ui::screen().x / area.right;
-        const float y = static_cast<short>(HIWORD(lparam)) * ui::screen().y / area.bottom;
+        const float x = static_cast<short>(LOWORD(lparam)) / static_cast<float>(area.right);
+        const float y = static_cast<short>(HIWORD(lparam)) / static_cast<float>(area.bottom);
         for (int side = 0; side < 2; ++side) {
-            if (x < arrowArea[side].x || x > arrowArea[side].x + arrowSize || y < arrowArea[side].y ||
-                y > arrowArea[side].y + arrowSize)
-                continue;
+            float atX = 0.f, atY = 0.f, halfWidth = 0.f, halfHeight = 0.f;
+            if (!mio::startPosArrow(side, atX, atY, halfWidth, halfHeight)) return false;
+            if (std::fabs(x - atX) > halfWidth || std::fabs(y - atY) > halfHeight) continue;
             mio::startPosMove(side ? 1 : -1);
             return true;
         }
@@ -1288,14 +1285,11 @@ namespace {
         wasInLevel = mio::inLevel;
         const bool notice = mio::inLevel && GetTickCount64() < noticeUntil;
         mio::menuOpen = modal;
-        char startPos[64]{};
-        const bool label = mio::startPosLabel(startPos, sizeof(startPos));
-        if (!label) arrowsShown = false;
         const bool boxes = mio::showHitboxes && (!mio::boxOnlyDeath || mio::playerDead) && !mio::hitboxShapes().empty();
         const bool path = mio::showTrajectory && mio::inLevel && !mio::trajectory().empty();
         const bool tags = ready && mio::labelsVisible(open);
         if (ready) mio::recorderFrame(window);
-        if (ready && (shown > 0.f || mio::countdownLeft() > 0.f || mio::showTaps || iconShown || mio::recorderActive() || notice || tags || modal || indicator || label || boxes || path || mio::tintAlpha > 0.f)) {
+        if (ready && (shown > 0.f || mio::countdownLeft() > 0.f || mio::showTaps || iconShown || mio::recorderActive() || notice || tags || modal || indicator || boxes || path || mio::tintAlpha > 0.f)) {
             ui::setTheme(theme());
             ui::newFrame(window, modal);
             if (mio::tintAlpha > 0.f) drawTint();
@@ -1341,28 +1335,6 @@ namespace {
                 ui::foreground().text({ui::screen().x - 56.f * scale, 13.f * scale}, ui::rgba(255, 255, 255, 230), "REC");
             }
             if (path) drawTrajectory();
-            if (label)
-                ui::foreground().text({ui::screen().x * 0.5f - 80.f * scale * mio::startLabelScale,
-                                       ui::screen().y - 30.f * scale * mio::startLabelScale},
-                                      ui::pack({mio::startLabelColor[0], mio::startLabelColor[1], mio::startLabelColor[2],
-                                                mio::startLabelAlpha *
-                                                    (mio::startPosChangedAgo() < 3.f ? 1.f : mio::startLabelFade)}),
-                                      startPos, nullptr, mio::startLabelScale);
-            arrowsShown = label && mio::startButtons;
-            if (arrowsShown) {
-                const float size = 14.f * scale * mio::startLabelScale;
-                const float middle = ui::screen().y - 30.f * scale * mio::startLabelScale + size * 0.6f;
-                const uint32_t tint = ui::pack({mio::startLabelColor[0], mio::startLabelColor[1], mio::startLabelColor[2],
-                                                mio::startLabelAlpha});
-                for (int side = 0; side < 2; ++side) {
-                    const float way = side ? 1.f : -1.f;
-                    const float centre = ui::screen().x * 0.5f + way * 130.f * scale * mio::startLabelScale;
-                    arrowArea[side] = {centre - size * 1.5f, middle - size * 1.5f};
-                    arrowSize = size * 3.f;
-                    ui::foreground().triangle({centre + way * size, middle}, {centre - way * size, middle - size},
-                                              {centre - way * size, middle + size}, tint);
-                }
-            }
             ui::render();
             if (open) mio::saveSettings();
         }

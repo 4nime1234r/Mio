@@ -23,7 +23,7 @@ namespace mio {
     void viewBeforeReset(void* layer);
     void viewFrame();
     const std::vector<Shape>& hitboxShapes();
-    bool startPosLabel(char* text, size_t size);
+    bool startPosArrow(int side, float& x, float& y, float& halfWidth, float& halfHeight);
     void viewDeath(void* object);
     void viewEditor(void* layer);
     void startPosMove(int move);
